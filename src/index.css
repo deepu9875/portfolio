@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@350..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@theme {
+  --font-sans: "Quicksand", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-cute: "Fredoka", sans-serif;
+}
+
+/* Custom premium CSS utility classes and animation vectors */
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-blink {
+  animation: blink 0.8s step-end infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+/* Glassmorphism custom components utilities if needed */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glassmorphism {
+  background: rgba(43, 31, 35, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom cute scrollbar for a Pinteresty feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #201619;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFD3B6;
+  border-radius: 99px;
+  border: 3px solid #FAF7F2;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #4E353C;
+  border-radius: 99px;
+  border: 3px solid #201619;
+}
+
+/* Smooth Scrolling customization */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Print CSS variables for printable clean PDF representation */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  nav, header, footer, #theme-toggler, #theme-toggler-mobile, #mobile-menu-toggler, .print\:hidden, #cursor-ambient-glow {
+    display: none !important;
+  }
+  #particles-canvas {
+    display: none !important;
+  }
+  main {
+    z-index: 1 !important;
+  }
+  #resume-sheet-preview {
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+  }
+}
