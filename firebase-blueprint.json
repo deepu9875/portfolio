@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Message",
+      "description": "A contact form response message",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender's name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Sender's email"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Message subject"
+        },
+        "message": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of when the message was sent"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "message",
+        "timestamp"
+      ]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Collection of incoming contact messages submitted by visitors"
+    }
+  }
+}
