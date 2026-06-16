@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
+import { db, handleFirestoreError, OperationType } from '../firebase';
+import { collection, addDoc } from 'firebase/firestore';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -19,7 +21,7 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     // Basic Validation
@@ -31,9 +33,20 @@ export default function Contact() {
 
     setStatus('submitting');
 
-    // Simulate sending message
-    setTimeout(() => {
-      // Offline safe storage
+    try {
+      // 1. Save directly to Firebase Firestore
+      const collectionPath = 'messages';
+      await addDoc(collection(db, collectionPath), {
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject || '',
+        message: formData.message,
+        timestamp: new Date().toISOString()
+      }).catch((firestoreError) => {
+        handleFirestoreError(firestoreError, OperationType.CREATE, collectionPath);
+      });
+
+      // 2. Offline fallback storage
       try {
         const storedMessages = JSON.parse(localStorage.getItem('portfolio_messages') || '[]');
         storedMessages.push({
@@ -42,14 +55,17 @@ export default function Contact() {
           timestamp: new Date().toISOString()
         });
         localStorage.setItem('portfolio_messages', JSON.stringify(storedMessages));
-        
-        setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
       } catch (err) {
-        setStatus('error');
-        setErrorMessage('Failed to save message. Please try again.');
+        console.warn('LocalStorage backup failed:', err);
       }
-    }, 1200);
+      
+      setStatus('success');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+      setErrorMessage('Failed to send message. Please try again.');
+    }
   };
 
   return (
